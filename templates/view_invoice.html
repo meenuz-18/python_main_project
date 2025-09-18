@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Invoice for Booking Id :- {{ booking.id }}</h2>
+
+<p><strong>Customer:</strong> {{ booking.customer.user.username }}</p>
+<p><strong>Service:</strong> {% for s in booking.worker_service.services.all %}
+        {{ s.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+<p><strong>Worker:</strong> {{ booking.worker_service.worker.user.username }}</p>
+<p><strong>Booking Date:</strong> {{ booking.booking_date|date:"d M Y, H:i " }}</p>
+<p><strong>Scheduled Date:</strong> {{ booking.scheduled_date|date:"d M Y, H:i " }}</p>
+<p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+
+<h3 class="text-lg font-bold mt-4">Invoice Details</h3>
+<table class="table-auto w-full border-collapse border border-gray-300">
+    <thead>
+        <tr class="bg-gray-200">
+            <th class="border px-4 py-2">Description</th>
+            <th class="border px-4 py-2">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="border px-4 py-2">Service Fee and Worker Fee</td>
+            <td class="border px-4 py-2">₹{{ booking.total_price }}</td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}

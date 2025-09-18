@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}All Bookings{% endblock %}
+
+{% block content %}
+<div class="p-6 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-red-700 mb-4">All Service Bookings</h2>
+    <table class="w-full border-collapse border border-gray-300">
+        <tr class="bg-red-100">
+            <th class="border border-gray-300 px-4 py-2">Booking ID</th>
+            <th class="border border-gray-300 px-4 py-2">Customer</th>
+            <th class="border border-gray-300 px-4 py-2">Service</th>
+            <th class="border border-gray-300 px-4 py-2">Worker</th>
+            <th class="border border-gray-300 px-4 py-2">Scheduled Date</th>
+            <th class="border border-gray-300 px-4 py-2">Status</th>
+            <th class="border border-gray-300 px-4 py-2">Actions</th>
+        </tr>
+        {% for booking in bookings %}
+        <tr>
+            <td class="border border-gray-300 px-4 py-2">{{ booking.id }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ booking.customer.user.username }}</td>
+            <td class="border border-gray-300 px-4 py-2">
+                {% for s in booking.worker_service.services.all %}
+                    {{ s.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    No service assigned
+                {% endfor %}
+            </td>
+
+            <td class="border border-gray-300 px-4 py-2">{{ booking.worker_service.worker.user.username }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ booking.scheduled_date | date:"d M Y, H:i A" }}</td>
+            <td class="border border-gray-300 px-4 py-2">{{ booking.get_status_display }}</td>
+            <td class="border border-gray-300 px-4 py-2 space-x-2">
+            {% if booking.status == "pending" %}
+                <a href="{% url 'manage_booking' booking.id 'accept' %}" class="px-3 py-1 bg-green-500 text-white rounded">Accept</a>
+                <a href="{% url 'manage_booking' booking.id 'cancel' %}" class="px-3 py-1 bg-red-500 text-white rounded">Cancel</a>
+
+            {% elif booking.status == "accepted" %}
+                <a href="{% url 'manage_booking' booking.id 'in_progress' %}" class="px-3 py-1 bg-yellow-500 text-white rounded">In Progress</a>
+                <a href="{% url 'manage_booking' booking.id 'cancel' %}" class="px-3 py-1 bg-red-500 text-white rounded">Cancel</a>
+
+            {% elif booking.status == "in_progress" %}
+                <a href="{% url 'manage_booking' booking.id 'completed' %}" class="px-3 py-1 bg-blue-500 text-white rounded">Completed</a>
+                <a href="{% url 'manage_booking' booking.id 'cancel' %}" class="px-3 py-1 bg-red-500 text-white rounded">Cancel</a>
+            {% elif booking.status == "cancelled" %}
+                <span class="text-gray-500">No Actions</span>
+
+            {% elif booking.status == "completed" %}
+                {% if booking.review %}
+                    <a href="{% url 'view_review' booking.id %}" class="px-3 py-1 bg-gray-500 text-white rounded">View Review</a>
+                {% else %}
+                    <span class="text-gray-500">No Review Yet</span>
+                {% endif %}
+            
+            {% else %}
+                {% if booking.status == "pending" or booking.status == "accepted" %}
+                    <form method="POST" action="{% url 'cancel_booking' booking.id %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                        Cancel
+                    </button>
+                    </form>
+                    
+                {% endif %}
+                {% if booking.status == "completed" and not booking.review %}
+                        <a href="{% url 'add_review' booking.id %}" class="px-3 py-1 bg-blue-500 text-white rounded">Add Review</a>
+                {% endif %}
+                {% if booking.status == "completed" and booking.review %}
+                    <a href="{% url 'view_review' booking.id %}" class="px-3 py-1 bg-pink-500 text-white rounded">View Review</a>
+                {% endif %}
+                {% if not booking.status %}
+                    <span class="text-gray-500">No Bookings Available</span>
+                {% endif %}
+            {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

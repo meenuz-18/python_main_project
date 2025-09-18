@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Booking - {{ worker_service.service.name }}{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 py-12">
+    <div class="max-w-3xl mx-auto px-6">
+        <div class="bg-white shadow-lg rounded-lg p-8">
+            <h2 class="text-2xl font-bold text-green-700 mb-6">
+                Confirm Booking with {{ worker_service.worker.user.username }}
+            </h2>
+
+            <p class="text-gray-700 mb-4">
+                Service: <span class="font-semibold">{{ worker_service.service.name }}</span><br>
+                Price: <span class="font-semibold">₹{{ worker_service.price }}</span><br>
+                Experience: <span class="font-semibold">{{ worker_service.experience }} years</span>
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block font-medium mb-2" for="scheduled_date">Select Date</label>
+                    <input type="datetime-local" id="scheduled_date" name="scheduled_date" 
+                        class="border p-2 rounded" min="{{ today|date:'Y-m-d H:i' }}">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block font-medium mb-2">Service Address</label>
+                    <textarea name="address" rows="3" required
+                              class="w-full border rounded-lg px-3 py-2"></textarea>
+                </div>
+
+                <button type="submit" 
+                        class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition">
+                    Confirm Booking & Pay
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

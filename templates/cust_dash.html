@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+<div class="p-8 bg-white rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-extrabold text-green-700 mb-4">
+        Welcome, {{ request.user.username }} 👋
+    </h2>
+    <p class="text-gray-600 mb-8">
+        Manage your bookings, profile, and explore services — all in one place.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Services -->
+        <a href="{% url 'service_categories' %}" 
+           class="p-6 bg-green-50 rounded-xl text-center shadow hover:shadow-lg hover:bg-green-100 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/3476/3476233.png" 
+                 alt="Services" class="w-14 h-14 mx-auto mb-4">
+            <h3 class="text-lg font-semibold text-green-700">Browse Services</h3>
+            <p class="text-sm text-gray-600 mt-2">Book trusted professionals</p>
+        </a>
+
+        <!-- My Bookings -->
+        <a href="{% url 'my_bookings' %}" 
+           class="p-6 bg-blue-50 rounded-xl text-center shadow hover:shadow-lg hover:bg-blue-100 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/1828/1828961.png" 
+                 alt="Bookings" class="w-14 h-14 mx-auto mb-4">
+            <h3 class="text-lg font-semibold text-blue-700">My Bookings</h3>
+            <p class="text-sm text-gray-600 mt-2">Track and manage your bookings</p>
+        </a>
+
+        <!-- Profile -->
+        <a href="{% url 'profile' %}" 
+           class="p-6 bg-yellow-50 rounded-xl text-center shadow hover:shadow-lg hover:bg-yellow-100 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" 
+                 alt="Profile" class="w-14 h-14 mx-auto mb-4">
+            <h3 class="text-lg font-semibold text-yellow-700">Edit Profile</h3>
+            <p class="text-sm text-gray-600 mt-2">Update personal details</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6">
+    <!-- Page Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-gray-800">Service Management</h2>
+        <div class="space-x-3">
+            <a href="{% url 'add_service_category' %}" 
+               class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700 transition">
+               + Add Category
+            </a>
+            <a href="{% url 'add_service' %}" 
+               class="bg-green-600 text-white px-4 py-2 rounded-lg shadow hover:bg-green-700 transition">
+               + Add Service
+            </a>
+        </div>
+    </div>
+
+    <!-- Service Categories -->
+    <div class="bg-white shadow rounded-2xl p-4 mb-8">
+        <h3 class="text-xl font-semibold text-gray-700 mb-4">Service Categories</h3>
+        {% if categories %}
+            <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+                <thead class="bg-gray-100 text-gray-600 text-left">
+                    <tr>
+                        <th class="px-4 py-2">#</th>
+                        <th class="px-4 py-2">Name</th>
+                        <th class="px-4 py-2">Description</th>
+                        <th class="px-4 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-800">
+                    {% for cat in categories %}
+                    <tr class="border-t hover:bg-gray-50">
+                        <td class="px-4 py-2">{{ forloop.counter }}</td>
+                        <td class="px-4 py-2 font-medium">{{ cat.name }}</td>
+                        <td class="px-4 py-2">{{ cat.description|default:"—" }}</td>
+                        <td class="px-4 py-2 space-x-2">
+                            <a href="{% url 'edit_service_category' cat.id %}" class="text-blue-600 hover:underline">Edit</a>
+                            <a href="{% url 'delete_service_category' cat.id %}" class="text-red-600 hover:underline">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-gray-500">No categories yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Services -->
+    <div class="bg-white shadow rounded-2xl p-4">
+        <h3 class="text-xl font-semibold text-gray-700 mb-4">Services</h3>
+        {% if services %}
+            <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+                <thead class="bg-gray-100 text-gray-600 text-left">
+                    <tr>
+                        <th class="px-4 py-2">#</th>
+                        <th class="px-4 py-2">Name</th>
+                        <th class="px-4 py-2">Category</th>
+                        <th class="px-4 py-2">Price</th>
+                        <th class="px-4 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-800">
+                    {% for svc in services %}
+                    <tr class="border-t hover:bg-gray-50">
+                        <td class="px-4 py-2">{{ forloop.counter }}</td>
+                        <td class="px-4 py-2 font-medium">{{ svc.name }}</td>
+                        <td class="px-4 py-2">{{ svc.category.name }}</td>
+                        <td class="px-4 py-2">₹{{ svc.base_price }}</td>
+                        <td class="px-4 py-2 space-x-2">
+                            <a href="{% url 'edit_service' svc.id %}" class="text-blue-600 hover:underline">Edit</a>
+                            <a href="{% url 'delete_service' svc.id %}" class="text-red-600 hover:underline">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-gray-500">No services yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

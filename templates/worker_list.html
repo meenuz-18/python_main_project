@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Worker Management{% endblock %}
+
+{% block content %}
+<div class="p-8 bg-white rounded-2xl shadow-xl">
+    <h2 class="text-2xl font-bold text-pink-700 mb-6">Worker Management</h2>
+
+    <table class="w-full border-collapse bg-white shadow rounded-xl overflow-hidden">
+        <thead class="bg-pink-100 text-left">
+            <tr>
+                <th class="p-3">Username</th>
+                <th class="p-3">Email</th>
+                <th class="p-3">Service</th>
+                <th class="p-3">Phone</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for worker in workers %}
+            <tr class="border-b hover:bg-pink-50">
+                <td class="p-3">{{ worker.user.username }}</td>
+                <td class="p-3">{{ worker.user.email }}</td>
+                <td class="p-3">
+                    {% for ws in worker.workerservice_set.all %}
+                        {% for s in ws.services.all %}
+                            {{ s.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            No service assigned
+                        {% endfor %}
+                    {% empty %}
+                        No service assigned
+                    {% endfor %}
+                </td>
+                
+
+
+                <td class="p-3">{{ worker.phone }}</td>
+                <td class="p-3">
+                    {% if worker.user.is_active %}
+                        <span class="text-green-600 font-semibold">Active</span>
+                    {% else %}
+                        <span class="text-red-600 font-semibold">Blocked</span>
+                    {% endif %}
+                </td>
+                <td class="p-3">
+                    {% if worker.user.is_active %}
+                        <a href="{% url 'manage_user' worker.user.id 'block' %}" class="px-3 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700">Block</a>
+                    {% else %}
+                        <a href="{% url 'manage_user' worker.user.id 'approve' %}" class="px-3 py-1 bg-green-600 text-white rounded-lg hover:bg-green-700">Approve</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center p-4 text-gray-600">No workers found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

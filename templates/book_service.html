@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Book {{ service.name }} - Home Service{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+        <!-- Service Info -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-green-700">Available Workers for {{ service.name }}</h1>
+            <p class="mt-2 text-gray-600">{{ service.description }}</p>
+        </div>
+
+        <!-- Workers List -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for worker_service in worker_services %}
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                    <!-- Worker Info -->
+                    <h3 class="text-xl font-semibold text-gray-800">
+                        {{ worker_service.worker.user.username }}
+                    </h3>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Experience: {{ worker_service.experience }} years
+                    </p>
+                    <p class="mt-2 text-gray-600 text-sm">
+                        Contact: {{ worker_service.worker.phone }}
+                    </p>
+                    <p class="mt-4 font-bold text-green-700">
+                        ₹{{ worker_service.price }}
+                    </p>
+
+                    <!-- Confirm Booking -->
+                    <a href="{% url 'confirm_booking' worker_service.id %}"
+                       class="mt-4 inline-block bg-green-600 text-white text-center py-2 px-4 rounded-lg hover:bg-green-700 transition">
+                        Confirm Booking
+                    </a>
+                </div>
+            {% empty %}
+                <p class="col-span-3 text-center text-gray-600">No workers available for this service right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

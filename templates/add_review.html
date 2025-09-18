@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Add Review{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white shadow-md rounded-lg p-6 mt-8">
+    <h2 class="text-2xl font-bold text-center text-green-700 mb-4">Leave a Review</h2>
+
+    <div class="mb-4">
+        <p><strong>Service:</strong> {{ booking.worker_service.service.name }}</p>
+        <p><strong>Worker:</strong> {{ booking.worker_service.worker.user.username }}</p>
+        <p><strong>Created Date:</strong> {{ booking.created_at|date:"d M Y, H:i" }}</p>
+        <p><strong>Scheduled Date:</strong> {{ booking.scheduled_date|date:"d M Y, H:i" }}</p>
+    </div>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block font-semibold mb-1">Rating (1-5)</label>
+            <select name="rating" class="w-full border rounded-lg px-3 py-2" required>
+                <option value="">Select rating</option>
+                <option value="1">⭐ 1</option>
+                <option value="2">⭐⭐ 2</option>
+                <option value="3">⭐⭐⭐ 3</option>
+                <option value="4">⭐⭐⭐⭐ 4</option>
+                <option value="5">⭐⭐⭐⭐⭐ 5</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block font-semibold mb-1">Your Comment</label>
+            <textarea name="comment" rows="4" class="w-full border rounded-lg px-3 py-2"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700">
+            Submit Review
+        </button>
+    </form>
+</div>
+{% endblock %}

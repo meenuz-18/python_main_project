@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - Home Care{% endblock %}
+
+{% block content %}
+
+<!-- About Hero Section -->
+<section class="bg-green-50 py-16 text-center shadow-md rounded-lg">
+    <h1 class="text-4xl font-bold text-green-700">About Home Care Services</h1>
+    <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">
+        At Home Care Services, we are dedicated to providing top-quality home maintenance and repair solutions. 
+        From cleaning to plumbing and electrical work, our mission is to make your home a comfortable, safe, and beautiful place to live.
+    </p>
+</section>
+
+<!-- Mission and Values -->
+<section class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto px-6">
+    <div>
+        <h2 class="text-2xl font-semibold text-green-600">Our Mission</h2>
+        <p class="mt-3 text-gray-600">
+            We believe that a well-maintained home leads to a happier life. Our professional team works tirelessly to ensure
+            that every service we offer meets the highest standards of quality and reliability.
+        </p>
+
+        <h2 class="mt-6 text-2xl font-semibold text-green-600">Our Values</h2>
+        <ul class="mt-3 space-y-2 text-gray-600 list-disc list-inside">
+            <li>Quality service you can trust</li>
+            <li>Professional and skilled staff</li>
+            <li>Customer satisfaction as our priority</li>
+            <li>Affordable and transparent pricing</li>
+        </ul>
+    </div>
+
+    <!-- About Image -->
+    <div>
+        <img src="/static/images/homeservice.avif" 
+             alt="Our Team at Work" 
+             class="rounded-lg shadow-lg object-cover w-full h-96">
+    </div>
+</section>
+
+{% endblock %}

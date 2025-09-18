@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Home Care{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative bg-green-50 py-24 shadow-sm">
+    <div class="max-w-6xl mx-auto px-8 text-center">
+        <h1 class="text-5xl font-extrabold text-green-700 leading-tight">
+            Quality Home Services at Your Doorstep
+        </h1>
+        <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">
+            Book trusted professionals for cleaning, repairs, and maintenance — anytime, anywhere.
+        </p>
+        <div class="mt-10 flex justify-center gap-6">
+            <a href="{% url 'service_categories' %}" 
+               class="bg-green-600 text-white px-8 py-3 rounded-lg shadow hover:bg-green-700 transition duration-300">
+                Explore Services
+            </a>
+            <a href="{% url 'register' %}" 
+               class="bg-white border border-green-600 text-green-600 px-8 py-3 rounded-lg shadow hover:bg-green-50 transition duration-300">
+                Join Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-8">
+        <h2 class="text-3xl font-bold text-center text-gray-800">Our Top Services</h2>
+        <p class="text-center text-gray-500 mt-3">Choose from a variety of services tailored to your needs</p>
+
+        <div class="grid grid-cols-3 gap-10 mt-16">
+            <!-- Cleaning -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition p-8 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/2323/2323825.png" alt="Cleaning" class="w-20 h-20 mx-auto">
+                <h3 class="text-xl font-semibold mt-6">Home Cleaning</h3>
+                <p class="text-gray-600 mt-3">Professional cleaning services to keep your home spotless.</p>
+            </div>
+
+            <!-- Plumbing -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition p-8 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/679/679922.png" alt="Plumbing" class="w-20 h-20 mx-auto">
+                <h3 class="text-xl font-semibold mt-6">Plumbing Repairs</h3>
+                <p class="text-gray-600 mt-3">Expert plumbers for all your household water needs.</p>
+            </div>
+
+            <!-- Electrical -->
+            <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition p-8 text-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/3063/3063193.png" alt="Electrical" class="w-20 h-20 mx-auto">
+                <h3 class="text-xl font-semibold mt-6">Electrical Works</h3>
+                <p class="text-gray-600 mt-3">Safe and reliable electrical repair and installation services.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'service_categories' %}" 
+               class="bg-green-600 text-white px-8 py-3 rounded-lg shadow hover:bg-green-700 transition duration-300">
+                View All Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Us -->
+<section class="bg-green-50 py-24">
+    <div class="max-w-6xl mx-auto px-8 flex items-center gap-12">
+        <!-- Image -->
+        <div class="w-1/2">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800" 
+                 alt="Home Service" 
+                 class="rounded-xl shadow-lg w-full">
+        </div>
+        <!-- Text -->
+        <div class="w-1/2">
+            <h2 class="text-3xl font-bold text-gray-800">Why Choose Us?</h2>
+            <p class="mt-5 text-gray-600 leading-relaxed">
+                We connect you with skilled professionals who provide top-notch home services 
+                at affordable prices. Your comfort and satisfaction are our top priorities.
+            </p>
+            <ul class="mt-6 space-y-3 text-gray-700">
+                <li>✅ Verified and trained professionals</li>
+                <li>✅ Affordable and transparent pricing</li>
+                <li>✅ Fast and easy booking process</li>
+            </ul>
+            <a href="{% url 'about' %}" 
+               class="mt-8 inline-block bg-green-600 text-white px-8 py-3 rounded-lg shadow hover:bg-green-700 transition duration-300">
+                Learn More
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

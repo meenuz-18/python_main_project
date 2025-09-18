@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - Home Service Marketplace{% endblock %}
+
+{% block content %}
+<section class="bg-gray-50 py-12">
+  <div class="max-w-3xl mx-auto px-6 bg-white shadow-md rounded-lg p-8">
+    <h2 class="text-2xl font-bold text-green-700 mb-6 text-center">Payment</h2>
+
+    <!-- Booking Details -->
+    <div class="mb-6 border-b pb-4">
+      <p class="text-gray-600"><strong>Service:</strong> {{ booking.worker_service.service_category.name }}</p>
+      <p class="text-gray-600"><strong>Worker:</strong> {{ booking.worker_service.worker.user.username }}</p>
+      <p class="text-gray-600"><strong>Scheduled Date:</strong> {{ booking.scheduled_date|date:"Y-m-d H:i" }}</p>
+      <p class="text-gray-800 text-lg font-semibold mt-2">Total: ₹{{ booking.total_price }}</p>
+    </div>
+
+    <!-- Dummy Payment Form -->
+    <form method="post">
+      {% csrf_token %}
+
+      <label class="block font-semibold text-gray-700 mb-2">Choose Payment Method</label>
+      <div class="space-y-3 mb-6">
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment_method" value="card" required class="text-green-600 focus:ring-green-500">
+          <span>Credit / Debit Card</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment_method" value="upi" class="text-green-600 focus:ring-green-500">
+          <span>UPI</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment_method" value="cod" class="text-green-600 focus:ring-green-500">
+          <span>Cash on Delivery</span>
+        </label>
+      </div>
+
+      <!-- Dummy Card Details -->
+      <div id="card-details" class="hidden mb-6">
+        <label class="block mb-2 text-gray-700">Card Number</label>
+        <input type="text" class="w-full border p-3 rounded-lg" placeholder="1234 5678 9012 3456">
+
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <label class="block mb-2 text-gray-700">Expiry</label>
+            <input type="text" class="w-full border p-3 rounded-lg" placeholder="MM/YY">
+          </div>
+          <div>
+            <label class="block mb-2 text-gray-700">CVV</label>
+            <input type="password" class="w-full border p-3 rounded-lg" placeholder="***">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" 
+              class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+        Pay Now
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Simple script to toggle card details -->
+<script>
+  const radios = document.querySelectorAll('input[name="payment_method"]');
+  const cardDetails = document.getElementById('card-details');
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === "card") {
+        cardDetails.classList.remove("hidden");
+      } else {
+        cardDetails.classList.add("hidden");
+      }
+    });
+  });
+</script>
+{% endblock %}

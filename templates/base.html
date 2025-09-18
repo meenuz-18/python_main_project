@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home Care{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans leading-normal tracking-normal">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="{% url 'home' %}" class="text-2xl font-extrabold text-green-600 hover:text-green-700 transition duration-300">
+                Home Care
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="space-x-6 text-gray-700 font-medium items-center">
+                <a href="{% url 'home' %}" class="hover:text-green-600 transition duration-300">Home</a>
+                <a href="{% url 'service_categories' %}" class="hover:text-green-600 transition duration-300">Services</a>
+
+                {% if request.user.is_authenticated %}
+                    <!-- Role-based dashboard -->
+                    {% if request.user.is_superuser %}
+                        <a href="{% url 'admin_dashboard' %}" class="hover:text-green-600 transition duration-300">Dashboard</a>
+                    {% else %}
+                        {% if request.user.profile.user_type == "customer" %}
+                            <a href="{% url 'customer_dashboard' %}" class="hover:text-green-600 transition duration-300">Dashboard</a>
+                            <a href="{% url 'my_bookings' %}" class="hover:text-green-600 transition duration-300">My Bookings</a>
+                        {% elif request.user.profile.user_type == "worker" %}
+                            <a href="{% url 'worker_dashboard' %}" class="hover:text-green-600 transition duration-300">Dashboard</a>
+                        {% endif %}
+                    {% endif %}
+
+                    <a href="{% url 'profile' %}" class="hover:text-green-600 transition duration-300">Profile</a>
+                    <a href="{% url 'logout_view' %}" class="hover:text-red-600 transition duration-300">Logout</a>
+                {% else %}
+                    <a href="{% url 'login_view' %}" class="hover:text-green-600 transition duration-300">Login</a>
+                    <a href="{% url 'register' %}" class="hover:text-green-600 transition duration-300">Register</a>
+                {% endif %}
+
+                <a href="{% url 'about' %}" class="hover:text-green-600 transition duration-300">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-inner text-center py-4 mt-10 text-gray-600 text-sm">
+        <p>&copy; 2025 Home Care Services. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
